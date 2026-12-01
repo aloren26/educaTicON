@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortnite Mates: Battle Royale</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Russo One (estil Fortnite) i Nunito (lectura clara de matemàtiques) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
+    <!-- Font Awesome per a icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --fn-yellow: #facc15;
+            --fn-yellow-hover: #fde047;
+            --fn-cyan: #22d3ee;
+            --fn-purple: #a855f7;
+            --fn-bg-dark: #090d1f;
+            --fn-card: rgba(19, 28, 63, 0.88);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--fn-bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.22) 0%, transparent 50%),
+                linear-gradient(180deg, #0b1128 0%, #121738 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-fn {
+            font-family: 'Russo One', sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        /* Botó clàssic estil Fortnite */
+        .btn-fn-yellow {
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #0f172a;
+            border: 2px solid #fef9c3;
+            box-shadow: 0 5px 0 #a16207, 0 8px 20px rgba(250, 204, 21, 0.35);
+            transition: all 0.12s ease;
+        }
+        .btn-fn-yellow:hover {
+            background: linear-gradient(180deg, #fef9c3 0%, #fde047 55%, #facc15 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #a16207, 0 12px 24px rgba(250, 204, 21, 0.45);
+        }
+        .btn-fn-yellow:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #a16207;
+        }
+
+        .btn-fn-cyan {
+            background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 100%);
+            color: #082f49;
+            border: 2px solid #cffafe;
+            box-shadow: 0 4px 0 #0e7490, 0 6px 16px rgba(34, 211, 238, 0.3);
+            transition: all 0.12s ease;
+        }
+        .btn-fn-cyan:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .btn-fn-cyan:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0e7490;
+        }
+
+        .btn-fn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            color: #ffffff;
+            border: 2px solid #e9d5ff;
+            box-shadow: 0 4px 0 #6b21a8, 0 6px 16px rgba(168, 85, 247, 0.35);
+            transition: all 0.12s ease;
+        }
+        .btn-fn-purple:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .btn-fn-purple:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6b21a8;
+        }
+
+        /* Targetes estil Lobby */
+        .fn-panel {
+            background: var(--fn-card);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .fn-skew {
+            transform: skewX(-6deg);
+        }
+        .fn-unskew {
+            transform: skewX(6deg);
+        }
+
+        /* Animacions */
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(34, 211, 238, 0.85); }
+        }
+        .glow-cyan {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Inputs numèrics sense fletxes molestes */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Barra de desplaçament estilitzada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== BARRA SUPERIOR (HUD FORTNITE) ==================== -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b-2 border-cyan-500/40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo / Tornar al Lobby -->
+            <button onclick="goToView('lobby')" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-300 to-amber-500 flex items-center justify-center text-slate-950 font-fn text-xl shadow-md group-hover:scale-105 transition">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-fn text-lg sm:text-xl leading-none text-white tracking-wider">
+                        FORTNITE <span class="text-yellow-400">MATES</span>
+                    </h1>
+                    <span class="text-[11px] font-bold text-cyan-300 uppercase tracking-widest block">Battle Royale • Prova 1</span>
+                </div>
+            </button>
+
+            <!-- HUD Estadístiques del Jugador -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Nivell & Barra XP -->
+                <div class="hidden sm:flex flex-col min-w-[140px] bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-1">
+                    <div class="flex justify-between items-center text-xs font-extrabold">
+                        <span class="text-cyan-300" id="hud-rank">BRONZE</span>
+                        <span class="text-yellow-300">NV. <span id="hud-level">1</span></span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                        <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- XP Total -->
+                <div class="flex items-center gap-1.5 bg-slate-900 border border-cyan-500/40 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-extrabold">
+                    <i class="fa-solid fa-bolt text-cyan-400"></i>
+                    <span id="hud-xp">0</span> <span class="text-cyan-400 text-[11px]">XP</span>
+                </div>
+
+                <!-- Ratxa -->
+                <div class="flex items-center gap-1.5 bg-slate-900 border border-yellow-500/40 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-extrabold" title="Ratxa d'encerts">
+                    <i class="fa-solid fa-fire text-orange-400"></i>
+                    <span id="hud-streak">0</span>
+                </div>
+
+                <!-- So ON/OFF -->
+                <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 flex items-center justify-center text-cyan-300 transition" title="Activar/Desactivar so">
+                    <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                </button>
+
+                <!-- Botó Lobby (visible quan no estem al lobby) -->
+                <button id="btn-back-lobby" onclick="goToView('lobby')" class="hidden px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm items-center gap-1.5 transition">
+                    <i class="fa-solid fa-map"></i> <span class="hidden md:inline">Mapa</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENIDOR PRINCIPAL ==================== -->
+    <main id="app-container" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+        <!-- El contingut dinàmic es renderitza aquí -->
+    </main>
+
+    <!-- ==================== NOTIFICACIÓ TOAST (SENSE ALERT) ==================== -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-2"></div>
+
+    <!-- ==================== MODAL VICTORY ROYALE / INFO ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div id="modal-box" class="fn-panel rounded-3xl max-w-md w-full p-6 text-center border-2 border-yellow-400 animate-pop">
+            <div id="modal-icon" class="text-5xl mb-3">🏆</div>
+            <h2 id="modal-title" class="font-fn text-2xl sm:text-3xl text-yellow-400 mb-2">VICTORY ROYALE!</h2>
+            <p id="modal-message" class="text-slate-200 font-bold mb-6"></p>
+            <div id="modal-actions" class="flex flex-wrap justify-center gap-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== PEU DE PÀGINA ==================== -->
+    <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-800/70 mt-auto">
+        <p>Entrenament interactiu de Matemàtiques • Operacions Combinades & Geometria</p>
+    </footer>
+
+    <!-- ==================== LÒGICA DE L'APLICACIÓ ==================== -->
+    <script>
+        // =========================================================================
+        // 1. ESTAT GLOBAL I SISTEMA DE SO (WEB AUDIO API - SENSE URLS EXTERNES)
+        // =========================================================================
+        const state = {
+            view: 'lobby',
+            xp: 0,
+            level: 1,
+            streak: 0,
+            soundEnabled: true,
+            completedZones: {}, // { zoneId: count }
+            // Estats interns de cada zona
+            z1Index: 0,
+            z1Step: 'operator', // 'operator' | 'calc'
+            z2Round: 0,
+            z2SelectedLeft: null,
+            z2Matched: [],
+            z3Index: 0,
+            z3OpenSlots: [],
+            z3CloseSlots: [],
+            z4Index: 0,
+            z5Index: 0,
+            z5ShowHint: false,
+            z6Index: 0,
+            z6Points: [],
+            z7Round: 0,
+            z7Selected: [],
+            examQuestions: [],
+            examIndex: 0,
+            examScore: 0,
+            examAnswered: false
+        };
+
+        const RANKS = [
+            { minLv: 1, name: 'BRONZE', color: 'text-amber-500' },
+            { minLv: 2, name: 'PLATA', color: 'text-slate-300' },
+            { minLv: 3, name: 'OR', color: 'text-yellow-400' },
+            { minLv: 5, name: 'PLATÍ', color: 'text-cyan-300' },
+            { minLv: 7, name: 'DIAMANT', color: 'text-blue-400' },
+            { minLv: 9, name: 'ELIT', color: 'text-purple-400' },
+            { minLv: 12, name: 'UNREAL', color: 'text-fuchsia-400' }
+        ];
+
+        // Carregar progrés guardat si existeix
+        try {
+            const saved = localStorage.getItem('fortnite_mates_save_v1');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state.xp = parsed.xp || 0;
+                state.level = parsed.level || 1;
+                state.completedZones = parsed.completedZones || {};
+            }
+        } catch (e) { /* Ignorar errors de localStorage en iFrames restringits */ }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('fortnite_mates_save_v1', JSON.stringify({
+                    xp: state.xp,
+                    level: state.level,
+                    completedZones: state.completedZones
+                }));
+            } catch (e) {}
+        }
+
+        // Sintetitzador d'efectes sonors
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(now); osc.stop(now + 0.06);
+                } else if (type === 'success') {
+                    const notes = [523.25, 659.25, 783.99];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.12, now + i * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.23);
+                    });
+                } else if (type === 'error') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(now); osc.stop(now + 0.22);
+                } else if (type === 'victory') {
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                        gain.gain.setValueAtTime(0.16, now + i * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.4);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.42);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-400';
+            if (state.soundEnabled) playSound('click');
+        }
+
+        // =========================================================================
+        // 2. SISTEMA DE XP, NIVELLS, TOASTS I MODALS
+        // =========================================================================
+        function addXP(amount, zoneId = null) {
+            state.xp += amount;
+            state.streak += 1;
+            const newLevel = Math.floor(state.xp / 250) + 1;
+            const leveledUp = newLevel > state.level;
+            state.level = newLevel;
+
+            if (zoneId) {
+                state.completedZones[zoneId] = (state.completedZones[zoneId] || 0) + 1;
+            }
+            saveProgress();
+            updateHUD();
+            showToast(`+${amount} XP! ${state.streak >= 3 ? '🔥 Ratxa x' + state.streak : 'Ben fet!'}`, 'success');
+
+            if (leveledUp) {
+                playSound('victory');
+                showToast(`🎉 HAS PUJAT AL NIVELL ${state.level}!`, 'levelup');
+            } else {
+                playSound('success');
+            }
+        }
+
+        function resetStreak() {
+            state.streak = 0;
+            updateHUD();
+            playSound('error');
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-xp').textContent = state.xp;
+            document.getElementById('hud-level').textContent = state.level;
+            document.getElementById('hud-streak').textContent = state.streak;
+
+            const xpInCurrentLevel = state.xp % 250;
+            const pct = Math.min(100, (xpInCurrentLevel / 250) * 100);
+            document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+
+            let currentRank = RANKS[0];
+            for (const r of RANKS) {
+                if (state.level >= r.minLv) currentRank = r;
+            }
+            const rankEl = document.getElementById('hud-rank');
+            rankEl.textContent = currentRank.name;
+            rankEl.className = `font-extrabold ${currentRank.color}`;
+
+            const backBtn = document.getElementById('btn-back-lobby');
+            if (state.view === 'lobby') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600/95 border-emerald-300 text-white',
+                error: 'bg-rose-600/95 border-rose-300 text-white',
+                levelup: 'bg-gradient-to-r from-yellow-400 to-amber-500 border-yellow-100 text-slate-950',
+                info: 'bg-blue-600/95 border-cyan-300 text-white'
+            };
+            toast.className = `px-4 py-3 rounded-2xl border-2 font-extrabold text-sm shadow-xl animate-pop pointer-events-auto ${colors[type] || colors.info}`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2600);
+        }
+
+        function showModal(icon, title, message, buttons) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = message;
+            const actions = document.getElementById('modal-actions');
+            actions.innerHTML = '';
+            buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.className = btn.className || 'btn-fn-yellow font-fn px-5 py-2.5 rounded-xl text-sm uppercase';
+                b.textContent = btn.label;
+                b.onclick = () => {
+                    closeModal();
+                    if (btn.onClick) btn.onClick();
+                };
+                actions.appendChild(b);
+            });
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 3. BATERIA EXTENSA D'ACTIVITATS (BASADES EN PROVA_MATES1.PDF + EXTRES)
+        // =========================================================================
+
+        // --- ZONA 1: ENCERCLA EL SIGNE I CALCULA (16 activitats) ---
+        const ZONE1_DATA = [
+            // Pàgina 1 del PDF
+            { tokens: ['9', '-', '5', '+', '4'], firstOpIndex: 1, stepText: ['?', '+', '4'], stepAns: [4], finalAns: 8, hint: 'Quan només hi ha sumes i restes sense parèntesis, fem les operacions d\'esquerra a dreta.' },
+            { tokens: ['12', '-', '3', '×', '3'], firstOpIndex: 3, stepText: ['12', '-', '?'], stepAns: [9], finalAns: 3, hint: 'Sense parèntesis, la multiplicació (×) es fa abans que la resta (-).' },
+            { tokens: ['6', '×', '3', '+', '4'], firstOpIndex: 1, stepText: ['?', '+', '4'], stepAns: [18], finalAns: 22, hint: 'Primer fem la multiplicació 6 × 3 i després sumem 4.' },
+            { tokens: ['16', '+', '24', ':', '8'], firstOpIndex: 3, stepText: ['16', '+', '?'], stepAns: [3], finalAns: 19, hint: 'La divisió (:) té prioritat sobre la suma (+).' },
+            { tokens: ['9', '-', '(', '5', '+', '4', ')'], firstOpIndex: 4, stepText: ['9', '-', '?'], stepAns: [9], finalAns: 0, hint: 'Sempre fem primer el que hi ha dins del parèntesi!' },
+            { tokens: ['(', '12', '-', '3', ')', '×', '5'], firstOpIndex: 2, stepText: ['?', '×', '5'], stepAns: [9], finalAns: 45, hint: 'El parèntesi mana! Primer 12 - 3.' },
+            { tokens: ['6', '×', '(', '3', '+', '4', ')'], firstOpIndex: 4, stepText: ['6', '×', '?'], stepAns: [7], finalAns: 42, hint: 'Primer resolem la suma dins del parèntesi: 3 + 4.' },
+            { tokens: ['(', '16', '+', '24', ')', ':', '8'], firstOpIndex: 2, stepText: ['?', ':', '8'], stepAns: [40], finalAns: 5, hint: 'Primer sumem 16 + 24 perquè estan dins del parèntesi.' },
+            // Pàgina 2 del PDF
+            { tokens: ['10', '-', '6', '+', '3'], firstOpIndex: 1, stepText: ['?', '+', '3'], stepAns: [4], finalAns: 7, hint: 'D\'esquerra a dreta: primer 10 - 6.' },
+            { tokens: ['15', '-', '4', '×', '2'], firstOpIndex: 3, stepText: ['15', '-', '?'], stepAns: [8], finalAns: 7, hint: 'Primer la multiplicació 4 × 2!' },
+            { tokens: ['5', '×', '4', '+', '2'], firstOpIndex: 1, stepText: ['?', '+', '2'], stepAns: [20], finalAns: 22, hint: 'Primer multipliquem 5 × 4.' },
+            { tokens: ['20', '+', '12', ':', '4'], firstOpIndex: 3, stepText: ['20', '+', '?'], stepAns: [3], finalAns: 23, hint: 'Primer dividim 12 : 4.' },
+            { tokens: ['10', '-', '(', '6', '+', '3', ')'], firstOpIndex: 4, stepText: ['10', '-', '?'], stepAns: [9], finalAns: 1, hint: 'Primer l\'operació del parèntesi: 6 + 3.' },
+            { tokens: ['(', '15', '-', '4', ')', '×', '3'], firstOpIndex: 2, stepText: ['?', '×', '3'], stepAns: [11], finalAns: 33, hint: 'Primer la resta del parèntesi: 15 - 4.' },
+            { tokens: ['5', '×', '(', '4', '+', '2', ')'], firstOpIndex: 4, stepText: ['5', '×', '?'], stepAns: [6], finalAns: 30, hint: 'Primer el parèntesi: 4 + 2.' },
+            { tokens: ['(', '20', '+', '12', ')', ':', '4'], firstOpIndex: 2, stepText: ['?', ':', '4'], stepAns: [32], finalAns: 8, hint: 'Primer la suma del parèntesi: 20 + 12.' }
+        ];
+
+        // --- ZONA 2: CALCULA I RELACIONA (4 rondes x 4 parelles = 16 operacions) ---
+        const ZONE2_ROUNDS = [
+            {
+                title: 'Ronda 1: Escampada a Pisos Picats',
+                pairs: [
+                    { expr: '5 + (4 + 8) × (9 - 3)', val: 77 },
+                    { expr: '(6 × 4) - (4 × 4)', val: 8 },
+                    { expr: '8 × (4 + 5)', val: 72 },
+                    { expr: '(18 - 9) + (6 × 5) : 6', val: 14 }
+                ]
+            },
+            {
+                title: 'Ronda 2: Assalt al Parc Plàcid',
+                pairs: [
+                    { expr: '6 + (3 + 7) × (8 - 4)', val: 46 },
+                    { expr: '(7 × 5) - (3 × 5)', val: 20 },
+                    { expr: '6 × (5 + 4)', val: 54 },
+                    { expr: '(21 - 7) + (8 × 4) : 8', val: 18 }
+                ]
+            },
+            {
+                title: 'Ronda 3: Subministrament Aeri',
+                pairs: [
+                    { expr: '(10 + 5) × 4 - 10', val: 50 },
+                    { expr: '100 - (8 × 7)', val: 44 },
+                    { expr: '(36 : 4) + (9 × 3)', val: 36 },
+                    { expr: '5 × (12 - 4) + 25', val: 65 }
+                ]
+            },
+            {
+                title: 'Ronda 4: Cercle Final',
+                pairs: [
+                    { expr: '(45 - 15) : 5 + 12', val: 18 },
+                    { expr: '9 × (3 + 4) - 13', val: 50 },
+                    { expr: '80 - (6 + 4) × 5', val: 30 },
+                    { expr: '(24 : 3) × (11 - 6)', val: 40 }
+                ]
+            }
+        ];
+
+        // --- ZONA 3: COL·LOCA ELS PARÈNTESIS (16 reptes verificats) ---
+        const ZONE3_DATA = [
+            { nums: [5, 4, 6, 2], ops: ['+', '×', '-'], target: 52, solution: '(5 + 4) × 6 - 2' },
+            { nums: [20, 3, 5, 2], ops: ['-', '×', '-'], target: 11, solution: '20 - 3 × (5 - 2)' },
+            { nums: [7, 6, 3, 8], ops: ['×', '-', '+'], target: 29, solution: '7 × (6 - 3) + 8' },
+            { nums: [2, 5, 6, 3], ops: ['+', '×', '-'], target: 39, solution: '(2 + 5) × 6 - 3' },
+            { nums: [3, 8, 4, 2], ops: ['+', '×', '-'], target: 42, solution: '(3 + 8) × 4 - 2' },
+            // Pàgina 2 del PDF
+            { nums: [3, 5, 4, 2], ops: ['+', '×', '-'], target: 30, solution: '(3 + 5) × 4 - 2' },
+            { nums: [3, 5, 4, 2], ops: ['+', '×', '-'], target: 13, solution: '3 + 5 × (4 - 2)' },
+            { nums: [24, 4, 3, 2], ops: ['-', '×', '-'], target: 58, solution: '(24 - 4) × 3 - 2' },
+            { nums: [24, 4, 3, 2], ops: ['-', '×', '-'], target: 20, solution: '24 - 4 × (3 - 2)' },
+            { nums: [9, 4, 2, 5], ops: ['×', '-', '+'], target: 23, solution: '9 × (4 - 2) + 5' },
+            { nums: [9, 4, 2, 5], ops: ['×', '-', '+'], target: 29, solution: '9 × 4 - (2 + 5)' },
+            { nums: [4, 7, 5, 3], ops: ['+', '×', '-'], target: 52, solution: '(4 + 7) × 5 - 3' },
+            { nums: [4, 7, 5, 3], ops: ['+', '×', '-'], target: 18, solution: '4 + 7 × (5 - 3)' },
+            // Extres
+            { nums: [5, 4, 6, 2], ops: ['+', '×', '-'], target: 21, solution: '5 + 4 × (6 - 2)' },
+            { nums: [7, 6, 3, 8], ops: ['×', '-', '+'], target: 31, solution: '7 × 6 - (3 + 8)' },
+            { nums: [18, 6, 2, 4], ops: ['-', ':', '+'], target: 10, solution: '(18 - 6) : 2 + 4' }
+        ];
+
+        // --- ZONA 4: COMPLETA I CALCULA PAS A PAS (10 activitats) ---
+        const ZONE4_DATA = [
+            // Pàgina 1
+            {
+                expr: '(5 + 3) × 7 - (16 - 9)',
+                lines: [
+                    { parts: ['8 × 7 - 7'] },
+                    { parts: [{ ans: 56 }, ' - ', { ans: 7 }, ' = ', { ans: 49 }] }
+                ]
+            },
+            {
+                expr: '4 × (5 + 8) + 7 × (12 - 9)',
+                lines: [
+                    { parts: ['4 × 13 + 7 × ', { ans: 3 }] },
+                    { parts: [{ ans: 52 }, ' + ', { ans: 21 }, ' = ', { ans: 73 }] }
+                ]
+            },
+            {
+                expr: '8 × (35 - 29) - 2 × (18 - 13)',
+                lines: [
+                    { parts: ['8 × ', { ans: 6 }, ' - 2 × ', { ans: 5 }] },
+                    { parts: [{ ans: 48 }, ' - ', { ans: 10 }, ' = ', { ans: 38 }] }
+                ]
+            },
+            {
+                expr: '6 + 12 × 2 - 4 × 7 + 19',
+                lines: [
+                    { parts: ['6 + ', { ans: 24 }, ' - ', { ans: 28 }, ' + 19'] },
+                    { parts: ['Resultat final = ', { ans: 21 }] }
+                ]
+            },
+            // Pàgina 2
+            {
+                expr: '(4 + 6) × 5 - (18 - 9)',
+                lines: [
+                    { parts: ['10 × 5 - 9'] },
+                    { parts: [{ ans: 50 }, ' - ', { ans: 9 }, ' = ', { ans: 41 }] }
+                ]
+            },
+            {
+                expr: '6 × (3 + 7) + 5 × (14 - 8)',
+                lines: [
+                    { parts: ['6 × 10 + 5 × ', { ans: 6 }] },
+                    { parts: [{ ans: 60 }, ' + ', { ans: 30 }, ' = ', { ans: 90 }] }
+                ]
+            },
+            {
+                expr: '7 × (42 - 36) - 3 × (15 - 11)',
+                lines: [
+                    { parts: ['7 × ', { ans: 6 }, ' - 3 × ', { ans: 4 }] },
+                    { parts: [{ ans: 42 }, ' - ', { ans: 12 }, ' = ', { ans: 30 }] }
+                ]
+            },
+            {
+                expr: '9 + 15 × 2 - 3 × 8 + 14',
+                lines: [
+                    { parts: ['9 + ', { ans: 30 }, ' - ', { ans: 24 }, ' + 14'] },
+                    { parts: ['Resultat final = ', { ans: 29 }] }
+                ]
+            },
+            // Extres
+            {
+                expr: '(14 - 6) × 4 + (20 : 5)',
+                lines: [
+                    { parts: [{ ans: 8 }, ' × 4 + ', { ans: 4 }] },
+                    { parts: [{ ans: 32 }, ' + 4 = ', { ans: 36 }] }
+                ]
+            },
+            {
+                expr: '50 - 6 × (11 - 4) + 12',
+                lines: [
+                    { parts: ['50 - 6 × ', { ans: 7 }, ' + 12'] },
+                    { parts: ['50 - ', { ans: 42 }, ' + 12 = ', { ans: 20 }] }
+                ]
+            }
+        ];
+
+        // --- ZONA 5: RADAR DE TRIANGLES (8 rondes visuals) ---
+        const ZONE5_DATA = [
+            {
+                prompt: 'Encercla el TRIANGLE RECTANGLE',
+                targetType: 'rectangle',
+                hint: 'Un triangle rectangle té un angle exacte de 90° (com la cantonada d\'un full o una esquadra).',
+                options: [
+                    { type: 'acutangle', pts: '70,15 15,120 125,120', angleMark: null },
+                    { type: 'obtusangle', pts: '70,68 10,120 130,120', angleMark: null },
+                    { type: 'rectangle', pts: '25,15 25,120 120,120', rightCorner: { x: 25, y: 120, dx: 14, dy: -14 } }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE OBTUSANGLE',
+                targetType: 'obtusangle',
+                hint: 'Un triangle obtusangle té un angle molt obert (més gran de 90°).',
+                options: [
+                    { type: 'obtusangle', pts: '70,70 10,120 130,120', obtuseVertex: '70,70' },
+                    { type: 'acutangle', pts: '70,18 20,120 120,120' },
+                    { type: 'rectangle', pts: '25,20 25,120 115,120', rightCorner: { x: 25, y: 120, dx: 14, dy: -14 } }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE ACUTANGLE',
+                targetType: 'acutangle',
+                hint: 'Un triangle acutangle té tots tres angles aguts (més petits de 90°).',
+                options: [
+                    { type: 'rectangle', pts: '115,20 115,120 20,120', rightCorner: { x: 115, y: 120, dx: -14, dy: -14 } },
+                    { type: 'acutangle', pts: '70,15 20,120 120,120' },
+                    { type: 'obtusangle', pts: '35,85 10,120 132,120', obtuseVertex: '35,85' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE RECTANGLE (Compte que està girat!)',
+                targetType: 'rectangle',
+                hint: 'Mira la cantonada superior esquerra: forma una L perfecta de 90°!',
+                options: [
+                    { type: 'obtusangle', pts: '65,75 10,115 130,115', obtuseVertex: '65,75' },
+                    { type: 'rectangle', pts: '25,20 125,20 25,115', rightCorner: { x: 25, y: 20, dx: 14, dy: 14 } },
+                    { type: 'acutangle', pts: '55,15 15,115 120,100' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE OBTUSANGLE',
+                targetType: 'obtusangle',
+                hint: 'Busca el triangle que té un angle clarament més obert que una cantonada recta.',
+                options: [
+                    { type: 'acutangle', pts: '70,20 22,118 118,118' },
+                    { type: 'rectangle', pts: '30,25 30,115 120,115', rightCorner: { x: 30, y: 115, dx: 14, dy: -14 } },
+                    { type: 'obtusangle', pts: '95,88 15,115 125,115', obtuseVertex: '95,88' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE RECTANGLE (Compte que està girat!)',
+                targetType: 'rectangle',
+                hint: 'Mira la cantonada superior esquerra: forma una L perfecta de 90°!',
+                options: [
+                    { type: 'obtusangle', pts: '65,75 10,115 130,115', obtuseVertex: '65,75' },
+                    { type: 'rectangle', pts: '25,20 125,20 25,115', rightCorner: { x: 25, y: 20, dx: 14, dy: 14 } },
+                    { type: 'acutangle', pts: '55,15 15,115 120,100' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE OBTUSANGLE',
+                targetType: 'obtusangle',
+                hint: 'Busca el triangle que té un angle clarament més obert que una cantonada recta.',
+                options: [
+                    { type: 'acutangle', pts: '70,20 22,118 118,118' },
+                    { type: 'rectangle', pts: '30,25 30,115 120,115', rightCorner: { x: 30, y: 115, dx: 14, dy: -14 } },
+                    { type: 'obtusangle', pts: '95,55 15,115 125,115', obtuseVertex: '95,55' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE RECTANGLE',
+                targetType: 'rectangle',
+                hint: 'Encara que estigui recolzat a la dreta, busca l\'angle recte de 90°.',
+                options: [
+                    { type: 'rectangle', pts: '115,20 115,120 30,120', rightCorner: { x: 115, y: 120, dx: -14, dy: -14 } },
+                    { type: 'acutangle', pts: '70,18 25,118 115,118' },
+                    { type: 'obtusangle', pts: '70,78 12,118 128,118', obtuseVertex: '70,78' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE ACUTANGLE',
+                targetType: 'acutangle',
+                hint: 'Cap angle pot ser de 90° ni més gran de 90°.',
+                options: [
+                    { type: 'obtusangle', pts: '60,78 10,118 130,118', obtuseVertex: '60,78' },
+                    { type: 'rectangle', pts: '20,25 120,25 120,115', rightCorner: { x: 120, y: 25, dx: -14, dy: 14 } },
+                    { type: 'acutangle', pts: '65,18 20,115 122,115' }
+                ]
+            },
+            {
+                prompt: 'Encercla el TRIANGLE OBTUSANGLE',
+                targetType: 'obtusangle',
+                hint: 'Busca l\'angle més obert de tots!',
+                options: [
+                    { type: 'obtusangle', pts: '70,22 15,58 125,58', obtuseVertex: '70,22' },
+                    { type: 'acutangle', pts: '70,15 18,120 122,120' },
+                    { type: 'rectangle', pts: '25,20 25,115 120,115', rightCorner: { x: 25, y: 115, dx: 14, dy: -14 } }
+                ]
+            }
+        ];
+
+        // --- ZONA 6: MODE CONSTRUCCIÓ (GEOPLÀ) ---
+        const ZONE6_DATA = [
+            {
+                title: 'Construeix UN QUADRAT',
+                desc: 'Toca 4 punts de la quadrícula per formar un quadrat (4 costats iguals i 4 angles rectes).',
+                numPoints: 4,
+                type: 'quadrat',
+                hint: 'Pots fer un quadrat de 2×2 o de 3×3 quadrets!'
+            },
+            {
+                title: 'Construeix UN RECTANGLE',
+                desc: 'Toca 4 punts per formar un rectangle que NO sigui un quadrat (costats oposats iguals i 4 angles rectes).',
+                numPoints: 4,
+                type: 'rectangle',
+                hint: 'Per exemple, fes-lo de 3 quadrets d\'ample per 2 d\'alt!'
+            },
+            {
+                title: 'Construeix UN PARAL·LELOGRAM (Romboide)',
+                desc: 'Toca 4 punts per formar un paral·lelogram amb els costats inclinats (costats oposats paral·lels i iguals).',
+                numPoints: 4,
+                type: 'paralelogram',
+                hint: 'Fes una base horitzontal (ex: 3 quadrets) i la de dalt igual, però desplaçada 1 punt cap a la dreta!'
+            },
+            {
+                title: 'Construeix UN QUADRAT GRAN',
+                desc: 'Fes un quadrat que tingui els costats de 3 o més quadrets de longitud!',
+                numPoints: 4,
+                type: 'quadrat_gran',
+                hint: 'Usa les cantonades d\'un quadrat de 3×3 o 4×4!'
+            },
+            {
+                title: 'Construeix UN TRIANGLE RECTANGLE',
+                desc: 'Toca 3 punts per construir una rampa de Fortnite en forma de triangle rectangle (un angle de 90°).',
+                numPoints: 3,
+                type: 'triangle_rectangle',
+                hint: 'Fes una línia vertical i una d\'horitzontal que es trobin en un vèrtex.'
+            }
+        ];
+
+        // --- ZONA 7: POLÍGONS EQUILÀTERS (3 rondes x 4 polígons = 12 figures) ---
+        const ZONE7_ROUNDS = [
+            {
+                title: 'Ronda 1: Identifica els polígons EQUILÀTERS',
+                shapes: [
+                    {
+                        name: 'Quadrat',
+                        isEquilateral: true,
+                        pts: '35,30 115,30 115,110 35,110',
+                        labels: [{x:75,y:22,t:'5'}, {x:126,y:74,t:'5'}, {x:75,y:128,t:'5'}, {x:22,y:74,t:'5'}]
+                    },
+                    {
+                        name: 'Rectangle',
+                        isEquilateral: false,
+                        pts: '20,38 130,38 130,102 20,102',
+                        labels: [{x:75,y:30,t:'8'}, {x:140,y:74,t:'5'}, {x:75,y:120,t:'8'}, {x:10,y:74,t:'5'}]
+                    },
+                    {
+                        name: 'Triangle Equilàter',
+                        isEquilateral: true,
+                        pts: '75,20 22,112 128,112',
+                        labels: [{x:40,y:62,t:'7'}, {x:110,y:62,t:'7'}, {x:75,y:128,t:'7'}]
+                    },
+                    {
+                        name: 'Pentàgon irregular',
+                        isEquilateral: false,
+                        pts: '75,18 128,55 110,115 40,115 22,55',
+                        labels: [{x:42,y:34,t:'9'}, {x:108,y:34,t:'9'}, {x:128,y:92,t:'4'}, {x:75,y:130,t:'3'}, {x:22,y:92,t:'4'}]
+                    }
+                ]
+            },
+            {
+                title: 'Ronda 2: Escàner de Costats',
+                shapes: [
+                    {
+                        name: 'Trapezi',
+                        isEquilateral: false,
+                        pts: '45,32 105,32 128,110 22,110',
+                        labels: [{x:75,y:24,t:'4'}, {x:124,y:72,t:'6'}, {x:75,y:128,t:'9'}, {x:24,y:72,t:'6'}]
+                    },
+                    {
+                        name: 'Rombe',
+                        isEquilateral: true,
+                        pts: '75,18 125,70 75,122 25,70',
+                        labels: [{x:42,y:38,t:'6'}, {x:108,y:38,t:'6'}, {x:108,y:105,t:'6'}, {x:42,y:105,t:'6'}]
+                    },
+                    {
+                        name: 'Triangle Escalè',
+                        isEquilateral: false,
+                        pts: '35,25 130,112 20,112',
+                        labels: [{x:18,y:70,t:'7'}, {x:92,y:62,t:'9'}, {x:75,y:128,t:'8'}]
+                    },
+                    {
+                        name: 'Pentàgon Regular',
+                        isEquilateral: true,
+                        pts: '75,18 126,55 107,114 43,114 24,55',
+                        labels: [{x:42,y:33,t:'5'}, {x:108,y:33,t:'5'}, {x:126,y:90,t:'5'}, {x:75,y:130,t:'5'}, {x:24,y:90,t:'5'}]
+                    }
+                ]
+            },
+            {
+                title: 'Ronda 3: Base Fortificada',
+                shapes: [
+                    {
+                        name: 'Hexàgon Regular',
+                        isEquilateral: true,
+                        pts: '48,22 102,22 128,70 102,118 48,118 22,70',
+                        labels: [{x:75,y:15,t:'4'}, {x:124,y:42,t:'4'}, {x:124,y:102,t:'4'}, {x:75,y:133,t:'4'}, {x:26,y:102,t:'4'}, {x:26,y:42,t:'4'}]
+                    },
+                    {
+                        name: 'Triangle Isòsceles',
+                        isEquilateral: false,
+                        pts: '75,18 35,115 115,115',
+                        labels: [{x:46,y:68,t:'9'}, {x:104,y:68,t:'9'}, {x:75,y:130,t:'5'}]
+                    },
+                    {
+                        name: 'Quadrat girat',
+                        isEquilateral: true,
+                        pts: '75,20 125,70 75,120 25,70',
+                        labels: [{x:42,y:40,t:'8'}, {x:108,y:40,t:'8'}, {x:108,y:104,t:'8'}, {x:42,y:104,t:'8'}]
+                    },
+                    {
+                        name: 'Quadrilàter irregular',
+                        isEquilateral: false,
+                        pts: '30,30 110,22 125,105 25,115',
+                        labels: [{x:70,y:18,t:'6'}, {x:128,y:65,t:'5'}, {x:75,y:126,t:'7'}, {x:16,y:74,t:'5'}]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. NAVEGACIÓ PRINCIPAL I RENDERITZAT
+        // =========================================================================
+        function goToView(viewName) {
+            playSound('click');
+            state.view = viewName;
+            updateHUD();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const container = document.getElementById('app-container');
+            switch (viewName) {
+                case 'lobby': renderLobby(container); break;
+                case 'teoria': renderTeoria(container); break;
+                case 'zona1': state.z1Step = 'operator'; renderZona1(container); break;
+                case 'zona2': resetZona2Round(); renderZona2(container); break;
+                case 'zona3': state.z3OpenSlots = []; state.z3CloseSlots = []; renderZona3(container); break;
+                case 'zona4': renderZona4(container); break;
+                case 'zona5': state.z5ShowHint = false; renderZona5(container); break;
+                case 'zona6': state.z6Points = []; renderZona6(container); break;
+                case 'zona7': state.z7Selected = []; renderZona7(container); break;
+                case 'exam': startExam(); renderExam(container); break;
+            }
+        }
+
+        // =========================================================================
+        // 5. LOBBY / MAPA DE L'ILLA
+        // =========================================================================
+        function renderLobby(container) {
+            const zones = [
+                { id: 'zona1', badge: 'OPERACIONS 1', title: 'Primer Tret', desc: 'Encercla el signe que va primer i calcula el resultat.', icon: 'fa-bullseye', color: 'from-cyan-500 to-blue-600', total: ZONE1_DATA.length },
+                { id: 'zona2', badge: 'OPERACIONS 2', title: 'Connexió d\'Esquadró', desc: 'Calcula i relaciona cada operació combinada amb el seu resultat.', icon: 'fa-link', color: 'from-indigo-500 to-purple-600', total: ZONE2_ROUNDS.length },
+                { id: 'zona3', badge: 'OPERACIONS 3', title: 'Enginyeria de Parèntesis', desc: 'Col·loca els parèntesis exactes per aconseguir el valor objectiu.', icon: 'fa-brackets-round', iconAlt: '( )', color: 'from-amber-500 to-orange-600', total: ZONE3_DATA.length },
+                { id: 'zona4', badge: 'OPERACIONS 4', title: 'Càlcul Pas a Pas', desc: 'Completa els buits intermedis i resol les operacions llargues.', icon: 'fa-stairs', color: 'from-emerald-500 to-teal-600', total: ZONE4_DATA.length },
+                { id: 'zona5', badge: 'GEOMETRIA 1', title: 'Radar de Triangles', desc: 'Identifica triangles rectangles, obtusangles i acutangles.', icon: 'fa-shapes', color: 'from-pink-500 to-rose-600', total: ZONE5_DATA.length },
+                { id: 'zona6', badge: 'GEOMETRIA 2', title: 'Mode Construcció', desc: 'Dibuixa quadrats, rectangles i paral·lelograms al geoplà.', icon: 'fa-hammer', color: 'from-sky-500 to-cyan-600', total: ZONE6_DATA.length },
+                { id: 'zona7', badge: 'GEOMETRIA 3', title: 'Polígons Equilàters', desc: 'Analitza les mides dels costats i encercla els equilàters.', icon: 'fa-draw-polygon', color: 'from-violet-500 to-fuchsia-600', total: ZONE7_ROUNDS.length }
+            ];
+
+            container.innerHTML = `
+                <!-- Banner de Benvinguda -->
+                <section class="fn-panel rounded-3xl p-5 sm:p-8 mb-7 relative overflow-hidden border-2 border-cyan-400/50 animate-pop">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="text-center md:text-left max-w-2xl">
+                            <span class="inline-block px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/60 text-yellow-300 font-extrabold text-xs uppercase tracking-widest mb-3">
+                                <i class="fa-solid fa-bus mr-1"></i> Bus de Batalla preparat!
+                            </span>
+                            <h2 class="font-fn text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-3">
+                                PREPAREM LA PROVA DE <span class="text-yellow-400">MATES!</span>
+                            </h2>
+                            <p class="text-slate-200 text-sm sm:text-base font-semibold">
+                                Tria una zona del mapa per practicar <strong>Operacions Combinades</strong> i <strong>Geometria</strong>. Guanya XP, puja de rang i aconsegueix la <strong>Victory Royale</strong> al simulacre final!
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+                            <button onclick="goToView('teoria')" class="btn-fn-cyan font-fn px-6 py-3.5 rounded-2xl text-sm sm:text-base uppercase flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-book-open"></i> Manual (Repàs)
+                            </button>
+                            <button onclick="goToView('exam')" class="btn-fn-yellow font-fn px-6 py-3.5 rounded-2xl text-sm sm:text-base uppercase flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-trophy"></i> Prova Victory Royale
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Títol Zones -->
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-fn text-xl sm:text-2xl text-white flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-cyan-400"></i> ZONES D'ENTRENAMENT
+                    </h3>
+                    <span class="text-xs font-extrabold text-cyan-300 bg-slate-900/80 px-3 py-1 rounded-full border border-cyan-500/30">
+                        7 seccions • +80 reptes
+                    </span>
+                </div>
+
+                <!-- Graella de Zones -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    ${zones.map(z => {
+                        const done = state.completedZones[z.id] || 0;
+                        return `
+                        <button onclick="goToView('${z.id}')" class="group text-left fn-panel rounded-3xl p-5 hover:border-yellow-400 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900/90 text-cyan-300 border border-cyan-500/30">
+                                        ${z.badge}
+                                    </span>
+                                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${z.color} flex items-center justify-center text-white text-lg font-fn shadow-lg group-hover:scale-110 transition">
+                                        ${z.iconAlt ? z.iconAlt : `<i class="fa-solid ${z.icon}"></i>`}
+                                    </div>
+                                </div>
+                                <h4 class="font-fn text-xl text-white group-hover:text-yellow-300 transition mb-1.5">${z.title}</h4>
+                                <p class="text-slate-300 text-sm font-semibold leading-snug mb-4">${z.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-700/60">
+                                <span class="text-xs font-extrabold text-emerald-400">
+                                    <i class="fa-solid fa-check-circle mr-1"></i> ${done} completats
+                                </span>
+                                <span class="font-fn text-xs text-yellow-400 uppercase group-hover:translate-x-1 transition">
+                                    Aterrar <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </span>
+                            </div>
+                        </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. MANUAL DE SUPERVIVÈNCIA (TEORIA / RECORDA)
+        // =========================================================================
+        function renderTeoria(container) {
+            container.innerHTML = `
+                <div class="animate-pop space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-black uppercase tracking-widest text-cyan-400">Llibre d'Estratègia</span>
+                            <h2 class="font-fn text-2xl sm:text-3xl text-yellow-400">MANUAL DE SUPERVIVÈNCIA</h2>
+                        </div>
+                        <button onclick="goToView('lobby')" class="btn-fn-yellow font-fn px-4 py-2 rounded-xl text-xs uppercase">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Tornar al Mapa
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Bloc 1: Operacions Combinades -->
+                        <div class="fn-panel rounded-3xl p-6 border-cyan-400/50">
+                            <h3 class="font-fn text-xl text-cyan-300 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-calculator"></i> 1. JERARQUIA D'OPERACIONS
+                            </h3>
+                            <div class="space-y-4 text-sm sm:text-base">
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-yellow-400">
+                                    <p class="font-extrabold text-yellow-300 mb-1">1r: PARÈNTESIS ( )</p>
+                                    <p class="text-slate-200">Sempre es fan PRIMER les operacions que hi ha dins dels parèntesis.</p>
+                                    <p class="mt-2 font-mono text-cyan-300 font-bold">Ex: 6 × (3 + 4) = 6 × 7 = 42</p>
+                                </div>
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-cyan-400">
+                                    <p class="font-extrabold text-cyan-300 mb-1">2n: MULTIPLICACIONS (×) i DIVISIONS (:)</p>
+                                    <p class="text-slate-200">Sense parèntesis, es fan abans que les sumes i les restes.</p>
+                                    <p class="mt-2 font-mono text-cyan-300 font-bold">Ex: 12 - 3 × 3 = 12 - 9 = 3</p>
+                                </div>
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-purple-400">
+                                    <p class="font-extrabold text-purple-300 mb-1">3r: SUMES (+) i RESTES (-)</p>
+                                    <p class="text-slate-200">Es fan al final, sempre <strong>d'esquerra a dreta</strong>.</p>
+                                    <p class="mt-2 font-mono text-cyan-300 font-bold">Ex: 9 - 5 + 4 = 4 + 4 = 8</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bloc 2: Geometria -->
+                        <div class="fn-panel rounded-3xl p-6 border-purple-400/50">
+                            <h3 class="font-fn text-xl text-purple-300 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-shapes"></i> 2. GEOMETRIA DE CONSTRUCCIÓ
+                            </h3>
+                            <div class="space-y-4 text-sm sm:text-base">
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-pink-400">
+                                    <p class="font-extrabold text-pink-300 mb-1">TRIANGLES SEGONS ELS ANGLES</p>
+                                    <ul class="list-disc list-inside text-slate-200 space-y-1 mt-1">
+                                        <li><strong>Rectangle:</strong> Té 1 angle recte (90°, com una L).</li>
+                                        <li><strong>Obtusangle:</strong> Té 1 angle obtús (més obert de 90°).</li>
+                                        <li><strong>Acutangle:</strong> Tots tres angles són aguts (menys de 90°).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-emerald-400">
+                                    <p class="font-extrabold text-emerald-300 mb-1">QUADRILÀTERS (4 costats)</p>
+                                    <ul class="list-disc list-inside text-slate-200 space-y-1 mt-1">
+                                        <li><strong>Quadrat:</strong> 4 costats iguals i 4 angles rectes.</li>
+                                        <li><strong>Rectangle:</strong> Costats iguals 2 a 2 i 4 angles rectes.</li>
+                                        <li><strong>Paral·lelogram:</strong> Costats oposats paral·lels i iguals.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-yellow-400">
+                                    <p class="font-extrabold text-yellow-300 mb-1">POLÍGONS EQUILÀTERS</p>
+                                    <p class="text-slate-200">Un polígon és <strong>equilàter</strong> quan <strong>TOTS</strong> els seus costats mesuren exactament el mateix! (Ex: 5, 5, 5, 5).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 7. ZONA 1: ENCERCLA EL SIGNE I CALCULA
+        // =========================================================================
+        function renderZona1(container) {
+            const item = ZONE1_DATA[state.z1Index];
+            const isOpStep = state.z1Step === 'operator';
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 1 • OPERACIONS', 'PRIMER TRET', state.z1Index + 1, ZONE1_DATA.length)}
+
+                    <div class="fn-panel rounded-3xl p-6 sm:p-8 text-center">
+                        <p class="text-sm sm:text-base font-extrabold text-cyan-300 uppercase tracking-wide mb-2">
+                            ${isOpStep ? 'PAS 1: Toca el signe de l\'operació que cal fer PRIMER!' : 'PAS 2: Excel·lent! Ara calcula el resultat pas a pas:'}
+                        </p>
+
+                        <!-- Expressió amb signes clicables -->
+                        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-6 p-4 bg-slate-950/70 rounded-2xl border border-slate-700">
+                            ${item.tokens.map((tok, idx) => {
+                                const isOperator = ['+', '-', '×', ':'].includes(tok);
+                                if (isOperator) {
+                                    const isCorrectSelected = !isOpStep && idx === item.firstOpIndex;
+                                    return `
+                                        <button onclick="handleZona1OpClick(${idx})"
+                                            ${!isOpStep ? 'disabled' : ''}
+                                            class="w-12 h-12 sm:w-14 sm:h-14 rounded-full font-fn text-2xl sm:text-3xl flex items-center justify-center transition-all
+                                            ${isCorrectSelected
+                                                ? 'bg-emerald-500 text-slate-950 ring-4 ring-emerald-300 scale-110 shadow-lg'
+                                                : isOpStep
+                                                    ? 'bg-slate-800 hover:bg-yellow-400 hover:text-slate-950 text-yellow-300 border-2 border-yellow-400/70 cursor-pointer hover:scale-110'
+                                                    : 'bg-slate-800/60 text-slate-400 border border-slate-700'}">
+                                            ${tok}
+                                        </button>
+                                    `;
+                                }
+                                return `<span class="font-fn text-3xl sm:text-4xl text-white px-1">${tok}</span>`;
+                            }).join('')}
+                        </div>
+
+                        <!-- Pas 2: Càlcul -->
+                        ${!isOpStep ? `
+                            <div class="bg-slate-900/90 rounded-2xl p-5 border-2 border-cyan-500/40 animate-pop">
+                                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-2xl sm:text-3xl font-fn">
+                                    ${item.stepText.map(part => {
+                                        if (part === '?') {
+                                            return `<input id="z1-step-input" type="number" inputmode="numeric" placeholder="?" onkeydown="if(event.key==='Enter') checkZona1Calc()" class="w-20 sm:w-24 h-12 sm:h-14 text-center rounded-xl bg-slate-800 border-2 border-cyan-400 text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400">`;
+                                        }
+                                        return `<span class="text-white">${part}</span>`;
+                                    }).join('')}
+                                    <span class="text-cyan-400">=</span>
+                                    <input id="z1-final-input" type="number" inputmode="numeric" placeholder="?" onkeydown="if(event.key==='Enter') checkZona1Calc()" class="w-20 sm:w-24 h-12 sm:h-14 text-center rounded-xl bg-slate-800 border-2 border-yellow-400 text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                </div>
+                                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                                    <button onclick="checkZona1Calc()" class="btn-fn-yellow font-fn px-7 py-3 rounded-2xl text-base uppercase">
+                                        <i class="fa-solid fa-check mr-1"></i> Comprova
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `
+                            <p class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-hand-pointer mr-1 text-yellow-400"></i> Clica directament sobre el cercle amb +, -, × o :</p>
+                        `}
+
+                        <!-- Pista -->
+                        <div id="z1-hint" class="hidden mt-4 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-bold">
+                            <i class="fa-solid fa-lightbulb mr-1 text-yellow-300"></i> ${item.hint}
+                        </div>
+
+                        <!-- Navegació entre exercicis -->
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                            <button onclick="document.getElementById('z1-hint').classList.toggle('hidden')" class="text-xs sm:text-sm font-extrabold text-amber-300 hover:text-amber-200 px-3 py-2 rounded-xl bg-slate-800/80">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> Pista
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="navZona1(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onclick="navZona1(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200">
+                                    Següent <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (!isOpStep) {
+                setTimeout(() => {
+                    const inp = document.getElementById('z1-step-input');
+                    if (inp) inp.focus();
+                }, 50);
+            }
+        }
+
+        function handleZona1OpClick(idx) {
+            const item = ZONE1_DATA[state.z1Index];
+            if (idx === item.firstOpIndex) {
+                playSound('success');
+                showToast('🎯 Encertat! Aquesta és la primera operació!', 'success');
+                state.z1Step = 'calc';
+                renderZona1(document.getElementById('app-container'));
+            } else {
+                resetStreak();
+                showToast('❌ Ups! Revisa la jerarquia d\'operacions.', 'error');
+                document.getElementById('z1-hint').classList.remove('hidden');
+            }
+        }
+
+        function checkZona1Calc() {
+            const item = ZONE1_DATA[state.z1Index];
+            const stepVal = parseInt(document.getElementById('z1-step-input').value, 10);
+            const finalVal = parseInt(document.getElementById('z1-final-input').value, 10);
+
+            if (stepVal === item.stepAns[0] && finalVal === item.finalAns) {
+                addXP(40, 'zona1');
+                if (state.z1Index < ZONE1_DATA.length - 1) {
+                    state.z1Index++;
+                    state.z1Step = 'operator';
+                    renderZona1(document.getElementById('app-container'));
+                } else {
+                    showModal('🏆', 'ZONA 1 COMPLETADA!', 'Has dominat els 16 exercicis de jerarquia d\'operacions!', [
+                        { label: 'Repetir Zona', className: 'btn-fn-cyan font-fn px-5 py-2.5 rounded-xl text-sm uppercase', onClick: () => { state.z1Index = 0; state.z1Step = 'operator'; renderZona1(document.getElementById('app-container')); } },
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ Revisa els càlculs! Torna-ho a intentar.', 'error');
+            }
+        }
+
+        function navZona1(dir) {
+            playSound('click');
+            state.z1Index = (state.z1Index + dir + ZONE1_DATA.length) % ZONE1_DATA.length;
+            state.z1Step = 'operator';
+            renderZona1(document.getElementById('app-container'));
+        }
+
+        // =========================================================================
+        // 8. ZONA 2: CALCULA I RELACIONA
+        // =========================================================================
+        let z2ShuffledRight = [];
+
+        function resetZona2Round() {
+            const round = ZONE2_ROUNDS[state.z2Round];
+            state.z2SelectedLeft = null;
+            state.z2Matched = [];
+            z2ShuffledRight = [...round.pairs.map(p => p.val)].sort(() => Math.random() - 0.5);
+        }
+
+        function renderZona2(container) {
+            const round = ZONE2_ROUNDS[state.z2Round];
+
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 2 • RELACIONA', 'CONNEXIÓ D\'ESQUADRÓ', state.z2Round + 1, ZONE2_ROUNDS.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8">
+                        <h3 class="font-fn text-lg sm:text-xl text-yellow-300 text-center mb-1">${round.title}</h3>
+                        <p class="text-center text-xs sm:text-sm text-slate-300 font-bold mb-6">
+                            Toca una operació de l'esquerra i després toca el seu resultat a la dreta!
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 items-center">
+                            <!-- Columna Esquerra: Operacions -->
+                            <div class="space-y-3">
+                                ${round.pairs.map((p, idx) => {
+                                    const isMatched = state.z2Matched.includes(idx);
+                                    const isSelected = state.z2SelectedLeft === idx;
+                                    return `
+                                        <button onclick="selectZ2Left(${idx})" ${isMatched ? 'disabled' : ''}
+                                            class="w-full p-4 rounded-2xl font-extrabold text-base sm:text-lg text-left flex items-center justify-between transition-all border-2
+                                            ${isMatched
+                                                ? 'bg-emerald-900/50 border-emerald-400 text-emerald-300 opacity-80'
+                                                : isSelected
+                                                    ? 'bg-yellow-400 text-slate-950 border-white scale-[1.02] shadow-lg'
+                                                    : 'bg-slate-900/90 hover:bg-slate-800 border-cyan-500/40 text-white'}">
+                                            <span>${p.expr} =</span>
+                                            <span class="text-sm">
+                                                ${isMatched ? `<i class="fa-solid fa-check-circle text-emerald-400"></i> ${p.val}` : '<i class="fa-solid fa-circle-dot opacity-60"></i>'}
+                                            </span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Columna Dreta: Resultats -->
+                            <div class="grid grid-cols-2 md:grid-cols-1 gap-3">
+                                ${z2ShuffledRight.map((val) => {
+                                    const matchedPairIdx = round.pairs.findIndex((p, i) => p.val === val && state.z2Matched.includes(i));
+                                    const isMatched = matchedPairIdx !== -1;
+                                    return `
+                                        <button onclick="selectZ2Right(${val})" ${isMatched ? 'disabled' : ''}
+                                            class="w-full p-4 rounded-2xl font-fn text-2xl text-center transition-all border-2
+                                            ${isMatched
+                                                ? 'bg-emerald-900/50 border-emerald-400 text-emerald-300 opacity-60'
+                                                : 'bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border-purple-400/50 text-cyan-300'}">
+                                            ${val}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Selector de Rondes -->
+                        <div class="mt-7 pt-4 border-t border-slate-700/60 flex flex-wrap justify-between items-center gap-2">
+                            <span class="text-xs font-extrabold text-slate-400">Parelles connectades: ${state.z2Matched.length} / ${round.pairs.length}</span>
+                            <div class="flex gap-2">
+                                ${ZONE2_ROUNDS.map((_, i) => `
+                                    <button onclick="state.z2Round=${i}; resetZona2Round(); renderZona2(document.getElementById('app-container'));"
+                                        class="w-9 h-9 rounded-xl font-fn text-sm ${i === state.z2Round ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                        ${i + 1}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectZ2Left(idx) {
+            playSound('click');
+            state.z2SelectedLeft = idx;
+            renderZona2(document.getElementById('app-container'));
+        }
+
+        function selectZ2Right(val) {
+            if (state.z2SelectedLeft === null) {
+                showToast('Primer selecciona una operació de l\'esquerra!', 'info');
+                return;
+            }
+            const round = ZONE2_ROUNDS[state.z2Round];
+            const pair = round.pairs[state.z2SelectedLeft];
+            if (pair.val === val) {
+                state.z2Matched.push(state.z2SelectedLeft);
+                state.z2SelectedLeft = null;
+                addXP(30, 'zona2');
+                renderZona2(document.getElementById('app-container'));
+
+                if (state.z2Matched.length === round.pairs.length) {
+                    setTimeout(() => {
+                        if (state.z2Round < ZONE2_ROUNDS.length - 1) {
+                            showModal('⚡', 'RONDA COMPLETADA!', 'Totes les operacions estan connectades correctament!', [
+                                { label: 'Següent Ronda', onClick: () => { state.z2Round++; resetZona2Round(); renderZona2(document.getElementById('app-container')); } }
+                            ]);
+                        } else {
+                            showModal('🏆', 'ZONA 2 COMPLETADA!', 'Ets un mestre relacionant operacions combinades!', [
+                                { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                            ]);
+                        }
+                    }, 350);
+                }
+            } else {
+                resetStreak();
+                showToast(`❌ ${pair.expr} no dona ${val}. Torna a calcular!`, 'error');
+            }
+        }
+
+        // =========================================================================
+        // 9. ZONA 3: COL·LOCA ELS PARÈNTESIS
+        // =========================================================================
+        function renderZona3(container) {
+            const item = ZONE3_DATA[state.z3Index];
+            // Construeix l'expressió actual amb els parèntesis seleccionats
+            const evalInfo = evaluateZ3Expression(item, state.z3OpenSlots, state.z3CloseSlots);
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 3 • PARÈNTESIS', 'ENGINYERIA DE PARÈNTESIS', state.z3Index + 1, ZONE3_DATA.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8 text-center">
+                        <p class="text-sm sm:text-base font-extrabold text-cyan-300 mb-4">
+                            Toca els botons <span class="text-yellow-300">(</span> i <span class="text-yellow-300">)</span> per col·locar parèntesis i aconseguir que el resultat sigui <span class="text-2xl text-yellow-400 font-fn ml-1">${item.target}</span>
+                        </p>
+
+                        <!-- Tauler interactiu de parèntesis -->
+                        <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-2 my-6 p-4 sm:p-6 bg-slate-950/80 rounded-2xl border-2 border-cyan-500/30">
+                            ${item.nums.map((num, i) => {
+                                const hasOpen = state.z3OpenSlots.includes(i);
+                                const hasClose = state.z3CloseSlots.includes(i);
+                                return `
+                                    <!-- Botó obrir parèntesi abans del número -->
+                                    ${i < item.nums.length - 1 ? `
+                                        <button onclick="toggleZ3Open(${i})" title="Obrir parèntesi"
+                                            class="w-8 h-11 sm:w-10 sm:h-12 rounded-xl font-fn text-xl sm:text-2xl transition-all
+                                            ${hasOpen ? 'bg-yellow-400 text-slate-950 scale-110 shadow-md ring-2 ring-white' : 'bg-slate-800/80 text-slate-500 hover:text-yellow-300 hover:bg-slate-700 border border-dashed border-slate-600'}">
+                                            (
+                                        </button>
+                                    ` : ''}
+
+                                    <!-- Número -->
+                                    <span class="font-fn text-2xl sm:text-4xl text-white px-1">${num}</span>
+
+                                    <!-- Botó tancar parèntesi després del número -->
+                                    ${i > 0 ? `
+                                        <button onclick="toggleZ3Close(${i})" title="Tancar parèntesi"
+                                            class="w-8 h-11 sm:w-10 sm:h-12 rounded-xl font-fn text-xl sm:text-2xl transition-all
+                                            ${hasClose ? 'bg-yellow-400 text-slate-950 scale-110 shadow-md ring-2 ring-white' : 'bg-slate-800/80 text-slate-500 hover:text-yellow-300 hover:bg-slate-700 border border-dashed border-slate-600'}">
+                                            )
+                                        </button>
+                                    ` : ''}
+
+                                    <!-- Operador -->
+                                    ${i < item.ops.length ? `<span class="font-fn text-2xl sm:text-3xl text-cyan-400 px-1">${item.ops[i]}</span>` : ''}
+                                `;
+                            }).join('')}
+                            <span class="font-fn text-2xl sm:text-4xl text-slate-400 ml-2">=</span>
+                            <span class="font-fn text-3xl sm:text-4xl text-yellow-400 ml-1">${item.target}</span>
+                        </div>
+
+                        <!-- Vista prèvia en temps real -->
+                        <div class="inline-block px-5 py-2.5 rounded-2xl bg-slate-900 border border-slate-700 mb-6">
+                            <span class="text-xs font-extrabold text-slate-400 uppercase block">Resultat actual de la teva expressió:</span>
+                            <span class="font-fn text-2xl ${evalInfo.valid ? (evalInfo.value === item.target ? 'text-emerald-400' : 'text-cyan-300') : 'text-rose-400'}">
+                                ${evalInfo.valid ? evalInfo.value : 'Parèntesis incomplets...'}
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="state.z3OpenSlots=[]; state.z3CloseSlots=[]; renderZona3(document.getElementById('app-container'));"
+                                class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-sm">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Netejar
+                            </button>
+                            <button onclick="checkZona3()" class="btn-fn-yellow font-fn px-7 py-3 rounded-2xl text-base uppercase">
+                                <i class="fa-solid fa-check mr-1"></i> Comprova
+                            </button>
+                        </div>
+
+                        <!-- Pista -->
+                        <div id="z3-hint" class="hidden mt-4 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-bold">
+                            <i class="fa-solid fa-lightbulb mr-1"></i> Prova de tancar entre parèntesis una suma o una resta perquè es faci abans que la multiplicació!
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                            <button onclick="document.getElementById('z3-hint').classList.toggle('hidden')" class="text-xs sm:text-sm font-extrabold text-amber-300 px-3 py-2 rounded-xl bg-slate-800/80">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> Pista
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="navZona3(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="navZona3(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold">Següent <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleZ3Open(idx) {
+            playSound('click');
+            if (state.z3OpenSlots.includes(idx)) state.z3OpenSlots = state.z3OpenSlots.filter(x => x !== idx);
+            else state.z3OpenSlots = [idx]; // 1 parell principal per claredat (fàcil d'usar)
+            renderZona3(document.getElementById('app-container'));
+        }
+
+        function toggleZ3Close(idx) {
+            playSound('click');
+            if (state.z3CloseSlots.includes(idx)) state.z3CloseSlots = state.z3CloseSlots.filter(x => x !== idx);
+            else state.z3CloseSlots = [idx];
+            renderZona3(document.getElementById('app-container'));
+        }
+
+        function evaluateZ3Expression(item, openSlots, closeSlots) {
+            let exprStr = '';
+            for (let i = 0; i < item.nums.length; i++) {
+                if (openSlots.includes(i)) exprStr += '(';
+                exprStr += item.nums[i];
+                if (closeSlots.includes(i)) exprStr += ')';
+                if (i < item.ops.length) {
+                    const op = item.ops[i] === '×' ? '*' : (item.ops[i] === ':' ? '/' : item.ops[i]);
+                    exprStr += op;
+                }
+            }
+            // Comprovar parèntesis equilibrats
+            let bal = 0;
+            for (const ch of exprStr) {
+                if (ch === '(') bal++;
+                if (ch === ')') bal--;
+                if (bal < 0) return { valid: false, value: null };
+            }
+            if (bal !== 0) return { valid: false, value: null };
+            try {
+                const val = Function('"use strict";return (' + exprStr + ')')();
+                if (!Number.isFinite(val)) return { valid: false, value: null };
+                return { valid: true, value: Math.round(val * 100) / 100 };
+            } catch (e) {
+                return { valid: false, value: null };
+            }
+        }
+
+        function checkZona3() {
+            const item = ZONE3_DATA[state.z3Index];
+            if (state.z3OpenSlots.length === 0 || state.z3CloseSlots.length === 0) {
+                showToast('Col·loca un parèntesi d\'obertura ( i un de tancament )!', 'info');
+                return;
+            }
+            const evalInfo = evaluateZ3Expression(item, state.z3OpenSlots, state.z3CloseSlots);
+            if (evalInfo.valid && evalInfo.value === item.target) {
+                addXP(50, 'zona3');
+                if (state.z3Index < ZONE3_DATA.length - 1) {
+                    state.z3Index++;
+                    state.z3OpenSlots = [];
+                    state.z3CloseSlots = [];
+                    renderZona3(document.getElementById('app-container'));
+                } else {
+                    showModal('🏆', 'ZONA 3 COMPLETADA!', 'Has resolt tots els reptes de parèntesis com un enginyer!', [
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ Encara no dona ' + item.target + '. Prova una altra posició dels parèntesis!', 'error');
+            }
+        }
+
+        function navZona3(dir) {
+            playSound('click');
+            state.z3Index = (state.z3Index + dir + ZONE3_DATA.length) % ZONE3_DATA.length;
+            state.z3OpenSlots = [];
+            state.z3CloseSlots = [];
+            renderZona3(document.getElementById('app-container'));
+        }
+
+        // =========================================================================
+        // 10. ZONA 4: COMPLETA I CALCULA PAS A PAS
+        // =========================================================================
+        function renderZona4(container) {
+            const item = ZONE4_DATA[state.z4Index];
+            let inputCounter = 0;
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 4 • PAS A PAS', 'COMPLETA I CALCULA', state.z4Index + 1, ZONE4_DATA.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8 text-center">
+                        <p class="text-sm font-extrabold text-cyan-300 uppercase mb-3">Omple tots els buits fins a arribar al resultat final:</p>
+
+                        <!-- Expressió original -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/80 border-2 border-yellow-400/50 mb-5">
+                            <span class="font-fn text-2xl sm:text-3xl text-yellow-300 tracking-wide">${item.expr}</span>
+                        </div>
+
+                        <!-- Línies de resolució -->
+                        <div class="space-y-4">
+                            ${item.lines.map((line, lIdx) => `
+                                <div class="flex flex-wrap items-center justify-center gap-2 p-4 rounded-2xl bg-slate-900/90 border border-slate-700 font-fn text-xl sm:text-2xl text-white">
+                                    <span class="text-cyan-400 mr-1">=</span>
+                                    ${line.parts.map(part => {
+                                        if (typeof part === 'object' && part.ans !== undefined) {
+                                            const id = `z4-inp-${inputCounter++}`;
+                                            return `<input id="${id}" data-ans="${part.ans}" type="number" inputmode="numeric" placeholder="?" onkeydown="if(event.key==='Enter') checkZona4()"
+                                                class="w-20 sm:w-24 h-12 text-center rounded-xl bg-slate-800 border-2 border-cyan-400 text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400">`;
+                                        }
+                                        return `<span>${part}</span>`;
+                                    }).join('')}
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="mt-6">
+                            <button onclick="checkZona4()" class="btn-fn-yellow font-fn px-8 py-3.5 rounded-2xl text-base uppercase">
+                                <i class="fa-solid fa-check-double mr-1"></i> Comprova tots els passos
+                            </button>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex justify-end gap-2">
+                            <button onclick="navZona4(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button onclick="navZona4(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold">Següent <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const firstInp = document.getElementById('z4-inp-0');
+                if (firstInp) firstInp.focus();
+            }, 50);
+        }
+
+        function checkZona4() {
+            const inputs = document.querySelectorAll('[id^="z4-inp-"]');
+            let allCorrect = true;
+            inputs.forEach(inp => {
+                const expected = parseInt(inp.dataset.ans, 10);
+                const val = parseInt(inp.value, 10);
+                if (val === expected) {
+                    inp.classList.remove('border-rose-500', 'bg-rose-950/50');
+                    inp.classList.add('border-emerald-400', 'bg-emerald-950/50');
+                } else {
+                    allCorrect = false;
+                    inp.classList.remove('border-emerald-400', 'bg-emerald-950/50');
+                    inp.classList.add('border-rose-500', 'bg-rose-950/50');
+                }
+            });
+
+            if (allCorrect) {
+                addXP(60, 'zona4');
+                if (state.z4Index < ZONE4_DATA.length - 1) {
+                    setTimeout(() => {
+                        state.z4Index++;
+                        renderZona4(document.getElementById('app-container'));
+                    }, 450);
+                } else {
+                    showModal('🏆', 'ZONA 4 COMPLETADA!', 'Has completat tots els càlculs combinats pas a pas!', [
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ Revisa les caselles marcades en vermell!', 'error');
+            }
+        }
+
+        function navZona4(dir) {
+            playSound('click');
+            state.z4Index = (state.z4Index + dir + ZONE4_DATA.length) % ZONE4_DATA.length;
+            renderZona4(document.getElementById('app-container'));
+        }
+
+        // =========================================================================
+        // 11. ZONA 5: RADAR DE TRIANGLES
+        // =========================================================================
+        function renderZona5(container) {
+            const item = ZONE5_DATA[state.z5Index];
+
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 5 • GEOMETRIA', 'RADAR DE TRIANGLES', state.z5Index + 1, ZONE5_DATA.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8 text-center">
+                        <h3 class="font-fn text-xl sm:text-2xl text-yellow-400 mb-2">${item.prompt}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 font-bold mb-6">Toca el triangle correcte per encerclar-lo!</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                            ${item.options.map((opt, idx) => `
+                                <button onclick="checkZona5(${idx})"
+                                    class="group bg-slate-900/90 hover:bg-slate-800 border-2 border-cyan-500/40 hover:border-yellow-400 rounded-3xl p-4 flex flex-col items-center justify-center transition-all hover:scale-[1.03]">
+                                    <svg viewBox="0 0 140 140" class="w-36 h-36 sm:w-40 sm:h-40 overflow-visible">
+                                        <polygon points="${opt.pts}" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round" class="group-hover:fill-yellow-400/25 group-hover:stroke-yellow-300 transition"/>
+                                        ${state.z5ShowHint && opt.rightCorner ? `
+                                            <polyline points="${opt.rightCorner.x},${opt.rightCorner.y + opt.rightCorner.dy} ${opt.rightCorner.x + opt.rightCorner.dx},${opt.rightCorner.y + opt.rightCorner.dy} ${opt.rightCorner.x + opt.rightCorner.dx},${opt.rightCorner.y}" fill="none" stroke="#facc15" stroke-width="3"/>
+                                            <text x="${opt.rightCorner.x + opt.rightCorner.dx * 1.4}" y="${opt.rightCorner.y + opt.rightCorner.dy * 1.2}" fill="#facc15" font-size="12" font-weight="bold">90°</text>
+                                        ` : ''}
+                                        ${state.z5ShowHint && opt.obtuseVertex ? `
+                                            <circle cx="${opt.obtuseVertex.split(',')[0]}" cy="${opt.obtuseVertex.split(',')[1]}" r="8" fill="none" stroke="#f43f5e" stroke-width="3"/>
+                                        ` : ''}
+                                    </svg>
+                                    <span class="mt-2 text-xs font-extrabold text-slate-400 group-hover:text-yellow-300 uppercase">Opció ${String.fromCharCode(65 + idx)}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${state.z5ShowHint ? `
+                            <div class="mt-5 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-bold animate-pop">
+                                <i class="fa-solid fa-compass-drafting mr-1"></i> ${item.hint}
+                            </div>
+                        ` : ''}
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                            <button onclick="state.z5ShowHint = !state.z5ShowHint; renderZona5(document.getElementById('app-container'));"
+                                class="text-xs sm:text-sm font-extrabold text-amber-300 px-3 py-2 rounded-xl bg-slate-800/80">
+                                <i class="fa-solid fa-eye mr-1"></i> ${state.z5ShowHint ? 'Amagar pista visual' : 'Pista (Escàner d\'angles)'}
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="navZona5(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="navZona5(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold">Següent <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkZona5(idx) {
+            const item = ZONE5_DATA[state.z5Index];
+            const chosen = item.options[idx];
+            if (chosen.type === item.targetType) {
+                addXP(40, 'zona5');
+                if (state.z5Index < ZONE5_DATA.length - 1) {
+                    state.z5Index++;
+                    state.z5ShowHint = false;
+                    renderZona5(document.getElementById('app-container'));
+                } else {
+                    showModal('🏆', 'ZONA 5 COMPLETADA!', 'El teu radar de triangles té una precisió del 100%!', [
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ Aquest no és! Activa l\'escàner d\'angles si necessites ajuda.', 'error');
+            }
+        }
+
+        function navZona5(dir) {
+            playSound('click');
+            state.z5Index = (state.z5Index + dir + ZONE5_DATA.length) % ZONE5_DATA.length;
+            state.z5ShowHint = false;
+            renderZona5(document.getElementById('app-container'));
+        }
+
+        // =========================================================================
+        // 12. ZONA 6: MODE CONSTRUCCIÓ (GEOPLÀ INTERACTIU)
+        // =========================================================================
+        function renderZona6(container) {
+            const challenge = ZONE6_DATA[state.z6Index];
+            const gridSize = 5; // 5x5 punts (0..4)
+            const spacing = 60;
+            const pad = 35;
+            const svgSize = pad * 2 + spacing * (gridSize - 1);
+
+            // Ordenar punts al voltant del centroide per dibuixar un polígon net
+            const orderedPts = orderPolygonPoints(state.z6Points);
+            const polyStr = orderedPts.map(p => `${pad + p.x * spacing},${pad + p.y * spacing}`).join(' ');
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 6 • CONSTRUCCIÓ', 'GEOPLÀ DE FORTNITE', state.z6Index + 1, ZONE6_DATA.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8 text-center">
+                        <h3 class="font-fn text-xl sm:text-2xl text-yellow-400 mb-1">${challenge.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 font-bold mb-5">${challenge.desc}</p>
+
+                        <!-- Geoplà SVG estil plànol blau de Fortnite -->
+                        <div class="inline-block bg-blue-950/90 border-2 border-cyan-400 rounded-3xl p-3 shadow-inner max-w-full">
+                            <svg viewBox="0 0 ${svgSize} ${svgSize}" class="w-72 h-72 sm:w-80 sm:h-80 select-none touch-manipulation">
+                                <!-- Línies discontínues de la quadrícula -->
+                                ${Array.from({length: gridSize}).map((_, i) => `
+                                    <line x1="${pad}" y1="${pad + i * spacing}" x2="${svgSize - pad}" y2="${pad + i * spacing}" stroke="rgba(34,211,238,0.28)" stroke-width="2" stroke-dasharray="5,5"/>
+                                    <line x1="${pad + i * spacing}" y1="${pad}" x2="${pad + i * spacing}" y2="${svgSize - pad}" stroke="rgba(34,211,238,0.28)" stroke-width="2" stroke-dasharray="5,5"/>
+                                `).join('')}
+
+                                <!-- Polígon construït -->
+                                ${orderedPts.length >= 2 ? `
+                                    <polygon points="${polyStr}" fill="rgba(34, 211, 238, 0.28)" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
+                                ` : ''}
+
+                                <!-- Punts clicables -->
+                                ${Array.from({length: gridSize}).map((_, y) =>
+                                    Array.from({length: gridSize}).map((__, x) => {
+                                        const isSelected = state.z6Points.some(p => p.x === x && p.y === y);
+                                        const cx = pad + x * spacing;
+                                        const cy = pad + y * spacing;
+                                        return `
+                                            <g onclick="toggleZ6Point(${x}, ${y})" class="cursor-pointer">
+                                                <!-- Àrea tàctil àmplia invisible -->
+                                                <circle cx="${cx}" cy="${cy}" r="22" fill="transparent"/>
+                                                <!-- Punt visible -->
+                                                <circle cx="${cx}" cy="${cy}" r="${isSelected ? 10 : 6}"
+                                                    fill="${isSelected ? '#facc15' : '#94a3b8'}"
+                                                    stroke="${isSelected ? '#ffffff' : 'none'}" stroke-width="3"/>
+                                            </g>
+                                        `;
+                                    }).join('')
+                                ).join('')}
+                            </svg>
+                        </div>
+
+                        <p class="text-xs font-extrabold text-cyan-300 mt-3 mb-4">
+                            Vèrtexs seleccionats: ${state.z6Points.length} / ${challenge.numPoints}
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="state.z6Points=[]; renderZona6(document.getElementById('app-container'));"
+                                class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-sm">
+                                <i class="fa-solid fa-trash mr-1"></i> Esborrar
+                            </button>
+                            <button onclick="checkZona6()" class="btn-fn-yellow font-fn px-7 py-3 rounded-2xl text-base uppercase">
+                                <i class="fa-solid fa-hammer mr-1"></i> Construir i Comprovar
+                            </button>
+                        </div>
+
+                        <div id="z6-hint" class="hidden mt-4 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-bold">
+                            <i class="fa-solid fa-lightbulb mr-1"></i> ${challenge.hint}
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                            <button onclick="document.getElementById('z6-hint').classList.toggle('hidden')" class="text-xs sm:text-sm font-extrabold text-amber-300 px-3 py-2 rounded-xl bg-slate-800/80">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> Pista
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="navZona6(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="navZona6(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold">Següent <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleZ6Point(x, y) {
+            playSound('click');
+            const challenge = ZONE6_DATA[state.z6Index];
+            const existsIdx = state.z6Points.findIndex(p => p.x === x && p.y === y);
+            if (existsIdx !== -1) {
+                state.z6Points.splice(existsIdx, 1);
+            } else {
+                if (state.z6Points.length >= challenge.numPoints) {
+                    showToast(`Aquesta figura necessita exactament ${challenge.numPoints} punts. Desmarca'n un o esborra!`, 'info');
+                    return;
+                }
+                state.z6Points.push({ x, y });
+            }
+            renderZona6(document.getElementById('app-container'));
+        }
+
+        function orderPolygonPoints(pts) {
+            if (pts.length <= 2) return pts;
+            const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+            const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+            return [...pts].sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+        }
+
+        function distSq(a, b) {
+            return (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+        }
+
+        function dotProd(a, b, c) {
+            // Vector BA · BC
+            return (a.x - b.x) * (c.x - b.x) + (a.y - b.y) * (c.y - b.y);
+        }
+
+        function crossProd(a, b, c) {
+            return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        }
+
+        function checkZona6() {
+            const challenge = ZONE6_DATA[state.z6Index];
+            if (state.z6Points.length !== challenge.numPoints) {
+                showToast(`Has de marcar exactament ${challenge.numPoints} punts!`, 'info');
+                return;
+            }
+
+            const pts = orderPolygonPoints(state.z6Points);
+            let isValid = false;
+            let feedback = '';
+
+            if (challenge.numPoints === 4) {
+                // Comprovar que no hi hagi 3 punts colineals (àrea > 0 i convex)
+                const areaCheck = Math.abs(crossProd(pts[0], pts[1], pts[2])) > 0 && Math.abs(crossProd(pts[1], pts[2], pts[3])) > 0;
+                const d0 = distSq(pts[0], pts[1]);
+                const d1 = distSq(pts[1], pts[2]);
+                const d2 = distSq(pts[2], pts[3]);
+                const d3 = distSq(pts[3], pts[0]);
+                const isParallelogram = areaCheck && (d0 === d2) && (d1 === d3) &&
+                    ((pts[1].x - pts[0].x) === (pts[2].x - pts[3].x)) &&
+                    ((pts[1].y - pts[0].y) === (pts[2].y - pts[3].y));
+                const isRightAngle = dotProd(pts[0], pts[1], pts[2]) === 0;
+                const allSidesEqual = (d0 === d1 && d1 === d2 && d2 === d3);
+
+                if (challenge.type === 'quadrat') {
+                    isValid = isParallelogram && isRightAngle && allSidesEqual;
+                    if (!isValid) feedback = 'Un quadrat ha de tenir els 4 costats iguals i els 4 angles de 90°!';
+                } else if (challenge.type === 'quadrat_gran') {
+                    isValid = isParallelogram && isRightAngle && allSidesEqual && d0 >= 9;
+                    if (!isValid) feedback = 'Ha de ser un quadrat amb costats d\'almenys 3 quadrets!';
+                } else if (challenge.type === 'rectangle') {
+                    isValid = isParallelogram && isRightAngle && !allSidesEqual;
+                    if (!isValid) feedback = allSidesEqual ? 'Això és un quadrat! Fes dos costats més llargs que els altres dos.' : 'Un rectangle ha de tenir 4 angles rectes (90°) i costats iguals 2 a 2!';
+                } else if (challenge.type === 'paralelogram') {
+                    isValid = isParallelogram && !isRightAngle;
+                    if (!isValid) feedback = isParallelogram ? 'Molt bé, però prova d\'inclinar els costats per fer un paral·lelogram (romboide)!' : 'Els costats oposats han de ser paral·lels i de la mateixa mida!';
+                }
+            } else if (challenge.type === 'triangle_rectangle') {
+                const nonCollinear = Math.abs(crossProd(pts[0], pts[1], pts[2])) > 0;
+                const r0 = dotProd(pts[1], pts[0], pts[2]) === 0;
+                const r1 = dotProd(pts[0], pts[1], pts[2]) === 0;
+                const r2 = dotProd(pts[0], pts[2], pts[1]) === 0;
+                isValid = nonCollinear && (r0 || r1 || r2);
+                if (!isValid) feedback = 'Aquest triangle no té cap angle recte de 90°!';
+            }
+
+            if (isValid) {
+                addXP(60, 'zona6');
+                if (state.z6Index < ZONE6_DATA.length - 1) {
+                    setTimeout(() => {
+                        state.z6Index++;
+                        state.z6Points = [];
+                        renderZona6(document.getElementById('app-container'));
+                    }, 450);
+                } else {
+                    showModal('🏆', 'CONSTRUCTOR MESTRE!', 'Has construït totes les figures geomètriques a la perfecció!', [
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ ' + feedback, 'error');
+            }
+        }
+
+        function navZona6(dir) {
+            playSound('click');
+            state.z6Index = (state.z6Index + dir + ZONE6_DATA.length) % ZONE6_DATA.length;
+            state.z6Points = [];
+            renderZona6(document.getElementById('app-container'));
+        }
+
+        // =========================================================================
+        // 13. ZONA 7: POLÍGONS EQUILÀTERS
+        // =========================================================================
+        function renderZona7(container) {
+            const round = ZONE7_ROUNDS[state.z7Round];
+
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto animate-pop">
+                    ${renderZoneHeader('ZONA 7 • GEOMETRIA', 'POLÍGONS EQUILÀTERS', state.z7Round + 1, ZONE7_ROUNDS.length)}
+
+                    <div class="fn-panel rounded-3xl p-5 sm:p-8 text-center">
+                        <h3 class="font-fn text-xl sm:text-2xl text-yellow-400 mb-1">${round.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 font-bold mb-6">
+                            Selecciona (encercla) <strong>TOTS</strong> els polígons que tinguin tots els costats iguals i prem Comprova!
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6">
+                            ${round.shapes.map((sh, idx) => {
+                                const isSelected = state.z7Selected.includes(idx);
+                                return `
+                                    <button onclick="toggleZ7Shape(${idx})"
+                                        class="relative p-4 rounded-3xl border-2 transition-all flex flex-col items-center
+                                        ${isSelected
+                                            ? 'bg-cyan-950/80 border-yellow-400 ring-4 ring-yellow-400/50 scale-[1.02]'
+                                            : 'bg-slate-900/90 border-slate-700 hover:border-cyan-400'}">
+                                        ${isSelected ? `<span class="absolute top-3 right-3 bg-yellow-400 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>ENCERCLAT</span>` : ''}
+                                        <svg viewBox="0 0 150 145" class="w-40 h-40 overflow-visible">
+                                            <polygon points="${sh.pts}" fill="${isSelected ? 'rgba(250, 204, 21, 0.25)' : 'rgba(56, 189, 248, 0.22)'}"
+                                                stroke="${isSelected ? '#facc15' : '#38bdf8'}" stroke-width="3.5" stroke-linejoin="round"/>
+                                            ${sh.labels.map(lb => `
+                                                <text x="${lb.x}" y="${lb.y}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">${lb.t}</text>
+                                            `).join('')}
+                                        </svg>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <button onclick="checkZona7()" class="btn-fn-yellow font-fn px-8 py-3.5 rounded-2xl text-base uppercase">
+                            <i class="fa-solid fa-check-double mr-1"></i> Comprova Selecció
+                        </button>
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex justify-end gap-2">
+                            ${ZONE7_ROUNDS.map((_, i) => `
+                                <button onclick="state.z7Round=${i}; state.z7Selected=[]; renderZona7(document.getElementById('app-container'));"
+                                    class="w-9 h-9 rounded-xl font-fn text-sm ${i === state.z7Round ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                                    ${i + 1}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleZ7Shape(idx) {
+            playSound('click');
+            if (state.z7Selected.includes(idx)) state.z7Selected = state.z7Selected.filter(i => i !== idx);
+            else state.z7Selected.push(idx);
+            renderZona7(document.getElementById('app-container'));
+        }
+
+        function checkZona7() {
+            const round = ZONE7_ROUNDS[state.z7Round];
+            const correctIndices = round.shapes.map((s, i) => s.isEquilateral ? i : -1).filter(i => i !== -1);
+            const selectedSorted = [...state.z7Selected].sort().join(',');
+            const correctSorted = [...correctIndices].sort().join(',');
+
+            if (selectedSorted === correctSorted) {
+                addXP(55, 'zona7');
+                if (state.z7Round < ZONE7_ROUNDS.length - 1) {
+                    setTimeout(() => {
+                        state.z7Round++;
+                        state.z7Selected = [];
+                        renderZona7(document.getElementById('app-container'));
+                    }, 400);
+                } else {
+                    showModal('🏆', 'ZONA 7 COMPLETADA!', 'Reconeixes tots els polígons equilàters al segon!', [
+                        { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                    ]);
+                }
+            } else {
+                resetStreak();
+                showToast('❌ Revisa bé els números de TOTS els costats de cada polígon!', 'error');
+            }
+        }
+
+        // =========================================================================
+        // 14. SIMULACRE FINAL: PROVA VICTORY ROYALE (10 PREGUNTES MIXTES)
+        // =========================================================================
+        function startExam() {
+            const pool = [
+                { q: 'Quina operació s\'ha de fer PRIMER a: 15 - 4 × 2?', opts: ['15 - 4', '4 × 2', '15 × 2', 'És igual'], ans: 1, tag: 'Jerarquia' },
+                { q: 'Calcula: 6 × (3 + 4)', opts: ['22', '42', '25', '36'], ans: 1, tag: 'Parèntesis' },
+                { q: 'Calcula: 16 + 24 : 8', opts: ['5', '19', '20', '18'], ans: 1, tag: 'Jerarquia' },
+                { q: 'Calcula: (12 - 3) × 5', opts: ['45', '3', '57', '35'], ans: 0, tag: 'Parèntesis' },
+                { q: 'Calcula: 10 - (6 + 3)', opts: ['7', '1', '19', '4'], ans: 1, tag: 'Parèntesis' },
+                { q: 'Calcula: (6 × 4) - (4 × 4)', opts: ['16', '12', '8', '4'], ans: 2, tag: 'Combinades' },
+                { q: 'On van els parèntesis perquè 3 + 5 × 4 - 2 = 30?', opts: ['3 + (5 × 4) - 2', '(3 + 5) × 4 - 2', '3 + 5 × (4 - 2)', '(3 + 5 × 4) - 2'], ans: 1, tag: 'Parèntesis' },
+                { q: 'Calcula: (4 + 6) × 5 - (18 - 9)', opts: ['41', '59', '39', '45'], ans: 0, tag: 'Combinades' },
+                { q: 'Un triangle que té un angle de 90° és un triangle...', opts: ['Acutangle', 'Obtusangle', 'Rectangle', 'Equilàter'], ans: 2, tag: 'Triangles' },
+                { q: 'Un triangle que té un angle més gran de 90° és...', opts: ['Obtusangle', 'Rectangle', 'Acutangle', 'Paral·lelogram'], ans: 0, tag: 'Triangles' },
+                { q: 'Quin d\'aquests polígons és EQUILÀTER?', opts: ['Costats: 8, 7, 7, 8', 'Costats: 9, 9, 4, 3, 3', 'Costats: 5, 5, 5, 5', 'Costats: 7, 8, 9'], ans: 2, tag: 'Polígons' },
+                { q: 'Quin quadrilàter té 4 costats iguals i 4 angles rectes?', opts: ['Paral·lelogram', 'Rectangle', 'Trapezi', 'Quadrat'], ans: 3, tag: 'Quadrilàters' }
+            ];
+            state.examQuestions = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+            state.examIndex = 0;
+            state.examScore = 0;
+            state.examAnswered = false;
+        }
+
+        function renderExam(container) {
+            const q = state.examQuestions[state.examIndex];
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop">
+                    ${renderZoneHeader('SIMULACRE FINAL', 'PROVA VICTORY ROYALE', state.examIndex + 1, state.examQuestions.length)}
+
+                    <div class="fn-panel rounded-3xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400 text-purple-200 text-xs font-extrabold uppercase">${q.tag}</span>
+                            <span class="text-sm font-extrabold text-yellow-400">Encerts: ${state.examScore} / ${state.examIndex}</span>
+                        </div>
+
+                        <h3 class="font-fn text-xl sm:text-2xl text-white mb-6 leading-snug">${q.q}</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            ${q.opts.map((opt, idx) => `
+                                <button id="exam-opt-${idx}" onclick="answerExam(${idx})"
+                                    class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border-2 border-cyan-500/40 hover:border-yellow-400 text-left font-extrabold text-base sm:text-lg text-white transition-all flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-yellow-300 font-fn flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                    <span>${opt}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerExam(idx) {
+            if (state.examAnswered) return;
+            state.examAnswered = true;
+            const q = state.examQuestions[state.examIndex];
+            const chosenBtn = document.getElementById(`exam-opt-${idx}`);
+            const correctBtn = document.getElementById(`exam-opt-${q.ans}`);
+
+            if (idx === q.ans) {
+                state.examScore++;
+                chosenBtn.classList.add('bg-emerald-600', 'border-emerald-300');
+                addXP(35, 'exam');
+            } else {
+                chosenBtn.classList.add('bg-rose-600', 'border-rose-300');
+                correctBtn.classList.add('bg-emerald-600/80', 'border-emerald-300');
+                resetStreak();
+                showToast('❌ Resposta correcta: ' + q.opts[q.ans], 'error');
+            }
+
+            setTimeout(() => {
+                if (state.examIndex < state.examQuestions.length - 1) {
+                    state.examIndex++;
+                    state.examAnswered = false;
+                    renderExam(document.getElementById('app-container'));
+                } else {
+                    const pct = Math.round((state.examScore / state.examQuestions.length) * 100);
+                    const isVictory = pct >= 70;
+                    if (isVictory) playSound('victory');
+                    showModal(
+                        isVictory ? '👑' : '🛡️',
+                        isVictory ? 'VICTORY ROYALE!' : 'BON INTENT!',
+                        `Has encertat <strong class="text-yellow-400 text-xl">${state.examScore} de ${state.examQuestions.length}</strong> preguntes (${pct}%).<br>${isVictory ? 'Estàs més que preparat/da per a la prova de Mates!' : 'Repassa una mica més a les zones i torna-ho a provar!'}`,
+                        [
+                            { label: 'Repetir Prova', className: 'btn-fn-cyan font-fn px-5 py-2.5 rounded-xl text-sm uppercase', onClick: () => goToView('exam') },
+                            { label: 'Tornar al Mapa', onClick: () => goToView('lobby') }
+                        ]
+                    );
+                }
+            }, 900);
+        }
+
+        // =========================================================================
+        // 15. HELPER VISUAL: CAPÇALERA DE ZONA AMB PROGRÉS
+        // =========================================================================
+        function renderZoneHeader(badge, title, current, total) {
+            const pct = Math.round((current / total) * 100);
+            return `
+                <div class="mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="text-xs font-black uppercase tracking-widest text-cyan-400">${badge}</span>
+                            <h2 class="font-fn text-2xl sm:text-3xl text-white">${title}</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-slate-900 border border-cyan-500/40 font-fn text-sm text-yellow-300">
+                                ${current} / ${total}
+                            </span>
+                            <button onclick="goToView('lobby')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-slate-200 border border-slate-600">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Mapa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                        <div class="h-full bg-gradient-to-r from-yellow-400 to-amber-500 transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 16. INICIALITZACIÓ
+        // =========================================================================
+        window.onload = function () {
+            updateHUD();
+            renderLobby(document.getElementById('app-container'));
+        };
+    </script>
+</body>
+</html>
